@@ -1,0 +1,74 @@
+/// Month-end prices of the peer funds.
+table 'Peer Prices'
+	isHidden
+	lineageTag: 0d3b1e97-81a4-59bb-9129-aa70b0b41891
+
+	column 'Month End'
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: e97d3c5c-4afb-5df5-a309-e9d26be59a4f
+		summarizeBy: none
+		sourceColumn: Month End
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ISIN
+		dataType: string
+		isHidden
+		lineageTag: 978953a1-d0c8-57a0-b09a-178a6c4aeb90
+		summarizeBy: none
+		sourceColumn: ISIN
+
+		annotation SummarizationSetBy = User
+
+	column NAV
+		dataType: double
+		isHidden
+		lineageTag: ed8d9638-056f-5813-ae0a-7099695d1750
+		summarizeBy: none
+		sourceColumn: NAV
+
+		annotation SummarizationSetBy = User
+
+	column 'Monthly Return'
+		dataType: double
+		isHidden
+		lineageTag: 858b0f68-b042-5e15-b9b5-e9575ccf60dc
+		summarizeBy: none
+		sourceColumn: Monthly Return
+
+		annotation SummarizationSetBy = User
+
+	column 'Log Return'
+		dataType: double
+		isHidden
+		lineageTag: 9d1661e3-2a73-5f8b-b552-1ce7c305a5c7
+		summarizeBy: none
+		sourceColumn: Log Return
+
+		annotation SummarizationSetBy = User
+
+	partition 'Peer Prices' = m
+		mode: import
+		source =
+				let
+				    // Real peer prices are not redistributed with the project.
+				    // If the file is missing, return an empty table so the other pages still refresh.
+				    Loaded = try Table.Buffer(Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & "\peer\peer_prices.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true])),
+				    Headers = if Loaded[HasError] then #table({"Month End", "ISIN", "NAV", "Monthly Return", "Log Return"}, {}) else Loaded[Value],
+				    // "en-US" keeps decimals and dates right on computers with Spanish regional settings
+				    Typed = Table.TransformColumnTypes(Headers, {
+				        {"Month End", type date},
+				        {"ISIN", type text},
+				        {"NAV", type number},
+				        {"Monthly Return", type number},
+				        {"Log Return", type number}
+				    }, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

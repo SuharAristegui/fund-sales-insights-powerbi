@@ -1,0 +1,48 @@
+/// Real investment funds used as market reference.
+table 'Peer Fund'
+	lineageTag: e41bba5f-6fcd-5ac5-bfb1-60f1167cc2e5
+
+	column ISIN
+		dataType: string
+		isKey
+		lineageTag: b8ca1980-b180-5f99-934c-ba136dbbcbb6
+		summarizeBy: none
+		sourceColumn: ISIN
+
+		annotation SummarizationSetBy = User
+
+	column 'Peer Fund'
+		dataType: string
+		lineageTag: 7a4f6ad5-f7dc-5c30-9db4-0c3a2f39f4ea
+		summarizeBy: none
+		sourceColumn: Peer Fund
+
+		annotation SummarizationSetBy = User
+
+	column 'Peer Asset Class'
+		dataType: string
+		lineageTag: dc3bcc88-f1cb-538c-b793-73c7bc1ba36b
+		summarizeBy: none
+		sourceColumn: Peer Asset Class
+
+		annotation SummarizationSetBy = User
+
+	partition 'Peer Fund' = m
+		mode: import
+		source =
+				let
+				    // Real peer prices are not redistributed with the project.
+				    // If the file is missing, return an empty table so the other pages still refresh.
+				    Loaded = try Table.Buffer(Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & "\peer\peer_funds.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]), [PromoteAllScalars = true])),
+				    Headers = if Loaded[HasError] then #table({"ISIN", "Peer Fund", "Peer Asset Class"}, {}) else Loaded[Value],
+				    // "en-US" keeps decimals and dates right on computers with Spanish regional settings
+				    Typed = Table.TransformColumnTypes(Headers, {
+				        {"ISIN", type text},
+				        {"Peer Fund", type text},
+				        {"Peer Asset Class", type text}
+				    }, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

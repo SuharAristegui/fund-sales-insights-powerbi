@@ -1,0 +1,13 @@
+FundKey,Fund,Asset Class,Management Fee
+1,Global Equity Core,Equity,0.0075
+2,Global Equity Quality,Equity,0.0085
+3,European Small Cap,Equity,0.0095
+4,Emerging Markets Equity,Equity,0.0095
+5,Global Technology,Equity,0.009000000000000001
+6,Euro Short Duration Bond,Fixed Income,0.0025
+7,Euro Aggregate Bond,Fixed Income,0.0034999999999999996
+8,Global High Yield,Fixed Income,0.006
+9,Balanced Income,Multi-Asset,0.006500000000000001
+10,Dynamic Allocation,Multi-Asset,0.0075
+11,Market Neutral Equity,Alternatives,0.01
+12,Euro Money Market,Money Market,0.001

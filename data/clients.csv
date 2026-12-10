@@ -1,0 +1,121 @@
+ClientKey,Client,Client Type,Country,SalesRepKey
+1,Private Bank 001,Private Bank,Spain,4
+2,Insurance 002,Insurance,Spain,4
+3,Pension Fund 003,Pension Fund,Switzerland,3
+4,Insurance 004,Insurance,Germany,1
+5,Private Bank 005,Private Bank,Portugal,4
+6,Private Bank 006,Private Bank,Luxembourg,10
+7,Digital Platform 007,Digital Platform,Czechia,8
+8,Insurance 008,Insurance,Poland,8
+9,Family Office 009,Family Office,Austria,1
+10,Family Office 010,Family Office,Poland,8
+11,Fund of Funds 011,Fund of Funds,Austria,2
+12,Family Office 012,Family Office,Germany,2
+13,Pension Fund 013,Pension Fund,Switzerland,2
+14,Private Bank 014,Private Bank,Luxembourg,10
+15,Private Bank 015,Private Bank,Spain,4
+16,Pension Fund 016,Pension Fund,Germany,2
+17,Private Bank 017,Private Bank,Austria,3
+18,Pension Fund 018,Pension Fund,Switzerland,3
+19,Pension Fund 019,Pension Fund,Netherlands,10
+20,Fund of Funds 020,Fund of Funds,Norway,7
+21,Family Office 021,Family Office,Spain,5
+22,Private Bank 022,Private Bank,Denmark,7
+23,Private Bank 023,Private Bank,Czechia,8
+24,Pension Fund 024,Pension Fund,Austria,2
+25,Private Bank 025,Private Bank,Netherlands,9
+26,Private Bank 026,Private Bank,Netherlands,9
+27,Insurance 027,Insurance,Portugal,4
+28,Insurance 028,Insurance,Slovakia,8
+29,Fund of Funds 029,Fund of Funds,Switzerland,1
+30,Pension Fund 030,Pension Fund,Spain,5
+31,Pension Fund 031,Pension Fund,Denmark,6
+32,Fund of Funds 032,Fund of Funds,Austria,3
+33,Pension Fund 033,Pension Fund,Denmark,7
+34,Insurance 034,Insurance,Switzerland,3
+35,Family Office 035,Family Office,Switzerland,2
+36,Fund of Funds 036,Fund of Funds,Portugal,5
+37,Digital Platform 037,Digital Platform,Slovakia,8
+38,Insurance 038,Insurance,Poland,8
+39,Pension Fund 039,Pension Fund,Netherlands,10
+40,Pension Fund 040,Pension Fund,Germany,1
+41,Private Bank 041,Private Bank,Austria,2
+42,Private Bank 042,Private Bank,Denmark,6
+43,Private Bank 043,Private Bank,Spain,5
+44,Digital Platform 044,Digital Platform,Switzerland,1
+45,Private Bank 045,Private Bank,Spain,5
+46,Insurance 046,Insurance,Switzerland,1
+47,Digital Platform 047,Digital Platform,Slovakia,8
+48,Private Bank 048,Private Bank,Germany,3
+49,Digital Platform 049,Digital Platform,Austria,2
+50,Insurance 050,Insurance,Luxembourg,10
+51,Private Bank 051,Private Bank,Austria,1
+52,Private Bank 052,Private Bank,Switzerland,2
+53,Family Office 053,Family Office,Luxembourg,10
+54,Insurance 054,Insurance,Germany,2
+55,Family Office 055,Family Office,Germany,1
+56,Fund of Funds 056,Fund of Funds,Austria,1
+57,Family Office 057,Family Office,Switzerland,3
+58,Insurance 058,Insurance,Switzerland,1
+59,Fund of Funds 059,Fund of Funds,Luxembourg,10
+60,Private Bank 060,Private Bank,Norway,6
+61,Digital Platform 061,Digital Platform,Netherlands,10
+62,Insurance 062,Insurance,Spain,4
+63,Insurance 063,Insurance,Switzerland,1
+64,Private Bank 064,Private Bank,Sweden,7
+65,Fund of Funds 065,Fund of Funds,Slovakia,8
+66,Digital Platform 066,Digital Platform,Austria,3
+67,Private Bank 067,Private Bank,Netherlands,10
+68,Family Office 068,Family Office,Spain,5
+69,Fund of Funds 069,Fund of Funds,Netherlands,9
+70,Private Bank 070,Private Bank,Austria,1
+71,Fund of Funds 071,Fund of Funds,Portugal,4
+72,Fund of Funds 072,Fund of Funds,France,9
+73,Family Office 073,Family Office,Sweden,6
+74,Fund of Funds 074,Fund of Funds,Germany,2
+75,Digital Platform 075,Digital Platform,Germany,3
+76,Private Bank 076,Private Bank,Luxembourg,10
+77,Family Office 077,Family Office,Luxembourg,9
+78,Private Bank 078,Private Bank,Denmark,7
+79,Digital Platform 079,Digital Platform,Germany,2
+80,Pension Fund 080,Pension Fund,Germany,2
+81,Digital Platform 081,Digital Platform,Germany,1
+82,Private Bank 082,Private Bank,Netherlands,9
+83,Private Bank 083,Private Bank,Switzerland,3
+84,Pension Fund 084,Pension Fund,Portugal,4
+85,Family Office 085,Family Office,Switzerland,1
+86,Pension Fund 086,Pension Fund,Austria,1
+87,Digital Platform 087,Digital Platform,Poland,8
+88,Digital Platform 088,Digital Platform,Czechia,8
+89,Pension Fund 089,Pension Fund,Netherlands,9
+90,Insurance 090,Insurance,Switzerland,1
+91,Fund of Funds 091,Fund of Funds,Germany,1
+92,Insurance 092,Insurance,Netherlands,10
+93,Family Office 093,Family Office,Netherlands,10
+94,Fund of Funds 094,Fund of Funds,Sweden,6
+95,Pension Fund 095,Pension Fund,Norway,6
+96,Insurance 096,Insurance,Switzerland,2
+97,Fund of Funds 097,Fund of Funds,Sweden,6
+98,Family Office 098,Family Office,Austria,2
+99,Private Bank 099,Private Bank,Luxembourg,10
+100,Private Bank 100,Private Bank,Germany,1
+101,Private Bank 101,Private Bank,Portugal,4
+102,Pension Fund 102,Pension Fund,Luxembourg,9
+103,Private Bank 103,Private Bank,Netherlands,9
+104,Private Bank 104,Private Bank,Switzerland,1
+105,Family Office 105,Family Office,Portugal,5
+106,Pension Fund 106,Pension Fund,Netherlands,9
+107,Insurance 107,Insurance,Switzerland,1
+108,Family Office 108,Family Office,Czechia,8
+109,Family Office 109,Family Office,Denmark,6
+110,Private Bank 110,Private Bank,France,9
+111,Family Office 111,Family Office,Switzerland,3
+112,Fund of Funds 112,Fund of Funds,Switzerland,1
+113,Fund of Funds 113,Fund of Funds,Sweden,6
+114,Pension Fund 114,Pension Fund,Spain,5
+115,Pension Fund 115,Pension Fund,Germany,1
+116,Pension Fund 116,Pension Fund,Portugal,5
+117,Private Bank 117,Private Bank,Sweden,7
+118,Private Bank 118,Private Bank,Slovakia,8
+119,Family Office 119,Family Office,Germany,1
+120,Digital Platform 120,Digital Platform,Austria,3

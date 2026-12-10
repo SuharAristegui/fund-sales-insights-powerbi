@@ -1,0 +1,47 @@
+/// Sales team. Row-level security filters this table.
+table 'Sales Rep'
+	lineageTag: 439c54a2-ec35-5ada-90df-1bd4db5d920a
+
+	column SalesRepKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 77ea3c4b-9798-5178-87e1-eb17b41e738d
+		summarizeBy: none
+		sourceColumn: SalesRepKey
+
+		annotation SummarizationSetBy = User
+
+	column 'Sales Rep'
+		dataType: string
+		lineageTag: f39c7354-1f03-5891-b4f5-3f64c94c2a05
+		summarizeBy: none
+		sourceColumn: Sales Rep
+
+		annotation SummarizationSetBy = User
+
+	column Region
+		dataType: string
+		lineageTag: d1357f67-a8f6-5df2-9837-b954dcd09b52
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = User
+
+	partition 'Sales Rep' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\sales_reps.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    // "en-US" keeps decimals and dates right on computers with Spanish regional settings
+				    Typed = Table.TransformColumnTypes(Headers, {
+				        {"SalesRepKey", Int64.Type},
+				        {"Sales Rep", type text},
+				        {"Region", type text}
+				    }, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

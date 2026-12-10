@@ -1,0 +1,17 @@
+{
+  "train_rows": 3000,
+  "test_rows": 1320,
+  "test_base_rate": 0.138,
+  "test_roc_auc": 0.626,
+  "test_average_precision": 0.213,
+  "precision_top_10pct": 0.273,
+  "mean_predicted_probability": 0.109,
+  "coefficients_standardised": {
+    "Months since contact": 0.301,
+    "Contacts last 6m": -0.269,
+    "Net flow last 3m %": -0.117,
+    "Return last 6m": -0.261,
+    "Funds held": -0.004,
+    "Log AUM": 0.14
+  }
+}

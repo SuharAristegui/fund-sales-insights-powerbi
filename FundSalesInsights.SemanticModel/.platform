@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "FundSalesInsights"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "4e356aa1-0b3a-53e1-b413-db95015bc6c6"
+  }
+}

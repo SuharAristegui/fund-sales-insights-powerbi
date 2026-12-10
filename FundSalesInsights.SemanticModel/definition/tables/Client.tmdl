@@ -1,0 +1,127 @@
+/// Clients with their redemption risk score from the Python model.
+table Client
+	lineageTag: c1b37fb6-8dfa-558f-b2f6-c40fdec2174f
+
+	column ClientKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b351a25c-2b89-5552-8282-9497958e03e0
+		summarizeBy: none
+		sourceColumn: ClientKey
+
+		annotation SummarizationSetBy = User
+
+	column Client
+		dataType: string
+		lineageTag: af768ae0-7b28-5cc4-a981-0d9ee65bdafb
+		summarizeBy: none
+		sourceColumn: Client
+
+		annotation SummarizationSetBy = User
+
+	column 'Client Type'
+		dataType: string
+		lineageTag: 624df402-fea0-5b48-b322-8a21bacfbb7a
+		summarizeBy: none
+		sourceColumn: Client Type
+
+		annotation SummarizationSetBy = User
+
+	column Country
+		dataType: string
+		lineageTag: 15183d68-d77d-589f-9a8b-967da245a1ea
+		dataCategory: Country
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = User
+
+	column 'Redemption Risk'
+		dataType: double
+		isHidden
+		formatString: 0.0%
+		lineageTag: d647a344-4192-5972-bc85-c297cea0476b
+		summarizeBy: none
+		sourceColumn: Redemption Risk
+
+		annotation SummarizationSetBy = User
+
+	column 'Risk Band'
+		dataType: string
+		lineageTag: cfd09a95-6d1e-5b1c-a2da-78fff9778063
+		summarizeBy: none
+		sourceColumn: Risk Band
+		sortByColumn: 'Risk Band Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Risk Band Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 02dbd691-f3c6-5b8a-a2e3-ec9b9b1877f9
+		summarizeBy: none
+		sourceColumn: Risk Band Order
+
+		annotation SummarizationSetBy = User
+
+	column 'Months Since Contact'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c10018f2-4fbf-51c1-8dcd-ceb308e9a851
+		summarizeBy: none
+		sourceColumn: Months Since Contact
+
+		annotation SummarizationSetBy = User
+
+	column 'Net Flow 3M Pct'
+		dataType: double
+		isHidden
+		lineageTag: e7d6f3c7-2dce-5f07-be8b-1d3017c9f0bb
+		summarizeBy: none
+		sourceColumn: Net Flow 3M Pct
+
+		annotation SummarizationSetBy = User
+
+	column 'Return 6M'
+		dataType: double
+		isHidden
+		lineageTag: 93daed82-9926-55aa-974f-19ee1902add8
+		summarizeBy: none
+		sourceColumn: Return 6M
+
+		annotation SummarizationSetBy = User
+
+	partition Client = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\clients.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Risk = Table.PromoteHeaders(Csv.Document(File.Contents(DataFolder & "\client_risk.csv"), [Delimiter = ",", Encoding = 65001]), [PromoteAllScalars = true]),
+				    // Add the model score to each client (left join, so a client without a score is kept)
+				    Joined = Table.NestedJoin(Headers, {"ClientKey"}, Risk, {"ClientKey"}, "Risk", JoinKind.LeftOuter),
+				    Expanded = Table.ExpandTableColumn(Joined, "Risk", {"Redemption Risk", "Risk Band", "Months Since Contact", "Net Flow 3M Pct", "Return 6M"}),
+				    WithOrder = Table.AddColumn(Expanded, "Risk Band Order", each if [Risk Band] = "High" then 1 else if [Risk Band] = "Medium" then 2 else 3),
+				    // The rep is already in every fact table, so it is not needed here
+				    Prepared = Table.RemoveColumns(WithOrder, {"SalesRepKey"}),
+				    // "en-US" keeps decimals and dates right on computers with Spanish regional settings
+				    Typed = Table.TransformColumnTypes(Prepared, {
+				        {"ClientKey", Int64.Type},
+				        {"Client", type text},
+				        {"Client Type", type text},
+				        {"Country", type text},
+				        {"Redemption Risk", type number},
+				        {"Risk Band", type text},
+				        {"Risk Band Order", Int64.Type},
+				        {"Months Since Contact", Int64.Type},
+				        {"Net Flow 3M Pct", type number},
+				        {"Return 6M", type number}
+				    }, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

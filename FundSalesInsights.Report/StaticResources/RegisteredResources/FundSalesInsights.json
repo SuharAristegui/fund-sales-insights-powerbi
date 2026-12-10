@@ -1,0 +1,37 @@
+{
+  "name": "Fund Sales Insights",
+  "dataColors": [
+    "#257DE0",
+    "#F47230",
+    "#00B894",
+    "#F2A600",
+    "#EE7FAC",
+    "#6A4CE2",
+    "#5B6773",
+    "#C93A3A"
+  ],
+  "good": "#1F7A4D",
+  "neutral": "#F2A600",
+  "bad": "#C93A3A",
+  "foreground": "#1B2733",
+  "background": "#FFFFFF",
+  "tableAccent": "#257DE0",
+  "textClasses": {
+    "label": {
+      "fontFace": "Segoe UI",
+      "color": "#1B2733"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1B2733"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1B2733"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1B2733"
+    }
+  }
+}

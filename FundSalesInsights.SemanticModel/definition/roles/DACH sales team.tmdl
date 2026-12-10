@@ -1,0 +1,8 @@
+/// Example of row-level security: this role only sees the DACH region.
+role 'DACH sales team'
+	modelPermission: read
+
+	tablePermission 'Sales Rep' = 'Sales Rep'[Region] = "DACH"
+
+	annotation PBI_Id = c7ea322bda704e68919f7e0721f8dc12
+

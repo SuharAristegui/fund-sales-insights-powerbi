@@ -1,0 +1,75 @@
+/// Month-end snapshot of assets under management. Semi-additive: never sum across months.
+table AUM
+	isHidden
+	lineageTag: ff5787b6-9117-5974-a67b-ad8812d0b760
+
+	column 'Month End'
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: 430ec873-d379-5abe-8b64-6ef419d3d890
+		summarizeBy: none
+		sourceColumn: Month End
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ClientKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: f23f9aa9-cd82-5695-9c8c-bed547037d54
+		summarizeBy: none
+		sourceColumn: ClientKey
+
+		annotation SummarizationSetBy = User
+
+	column SalesRepKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8e9d6b08-a5ca-56f4-8412-63ea74535ad0
+		summarizeBy: none
+		sourceColumn: SalesRepKey
+
+		annotation SummarizationSetBy = User
+
+	column FundKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 078684c3-6a59-5597-abdb-dc7892444065
+		summarizeBy: none
+		sourceColumn: FundKey
+
+		annotation SummarizationSetBy = User
+
+	column 'AUM EUR'
+		dataType: double
+		isHidden
+		lineageTag: 51b5b839-60f8-51b0-a449-73185680035b
+		summarizeBy: none
+		sourceColumn: AUM EUR
+
+		annotation SummarizationSetBy = User
+
+	partition AUM = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\aum.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    // "en-US" keeps decimals and dates right on computers with Spanish regional settings
+				    Typed = Table.TransformColumnTypes(Headers, {
+				        {"Month End", type date},
+				        {"ClientKey", Int64.Type},
+				        {"SalesRepKey", Int64.Type},
+				        {"FundKey", Int64.Type},
+				        {"AUM EUR", type number}
+				    }, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

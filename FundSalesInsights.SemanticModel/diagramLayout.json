@@ -1,0 +1,178 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 1392.8873485618424,
+            "y": 493.17493836073345
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "39b18f38-1aa3-5308-9a34-1c0cdd3e6a86",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 761.51563235976289,
+            "y": 172.53858058590583
+          },
+          "nodeIndex": "Activity",
+          "nodeLineageTag": "0d854a10-49dc-536b-a683-91744f6df20d",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 324.80914689027441,
+            "y": 579.08727042975511
+          },
+          "nodeIndex": "AUM",
+          "nodeLineageTag": "ff5787b6-9117-5974-a67b-ad8812d0b760",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1676.8873485618424,
+            "y": 579.17493836073345
+          },
+          "nodeIndex": "AUM Bridge",
+          "nodeLineageTag": "a1f86ce6-b15b-5ddb-a156-3d078ab87135",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 377.77143352666792,
+            "y": -50
+          },
+          "nodeIndex": "Client",
+          "nodeLineageTag": "c1b37fb6-8dfa-558f-b2f6-c40fdec2174f",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1158.8873485618424,
+            "y": 424.37339782058154
+          },
+          "nodeIndex": "Date",
+          "nodeLineageTag": "7851b31e-4a04-52f1-9f99-faf2bd82d2d9",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 474.51624086641539,
+            "y": 303.257897827654
+          },
+          "nodeIndex": "Flows",
+          "nodeLineageTag": "35e8424f-4c97-582e-8fe3-1143d2f12c1a",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 351.01875913181436
+          },
+          "nodeIndex": "Fund",
+          "nodeLineageTag": "2c8d24c8-f70d-53bc-b287-758cf19d2a95",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1046.2033254504454,
+            "y": 215.19744000697324
+          },
+          "nodeIndex": "Peer Fund",
+          "nodeLineageTag": "e41bba5f-6fcd-5ac5-bfb1-60f1167cc2e5",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 977.12262028030955,
+            "y": 698.719443585764
+          },
+          "nodeIndex": "Peer Prices",
+          "nodeLineageTag": "0d3b1e97-81a4-59bb-9129-aa70b0b41891",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 690.52098503000582,
+            "y": 881.528733077732
+          },
+          "nodeIndex": "Sales Rep",
+          "nodeLineageTag": "439c54a2-ec35-5ada-90df-1bd4db5d920a",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 690.887707222421,
+            "y": 1084.3498767214669
+          },
+          "nodeIndex": "Targets",
+          "nodeLineageTag": "568c414d-7e9a-5382-bc43-9398bf73f8fc",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

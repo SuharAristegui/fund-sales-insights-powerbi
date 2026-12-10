@@ -1,0 +1,62 @@
+/// Calls, meetings and webinars with clients.
+table Activity
+	lineageTag: 0d854a10-49dc-536b-a683-91744f6df20d
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: cc725aff-efbf-5502-91f0-4b6af2550125
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ClientKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 37a8e00b-c16c-5e7e-aee1-43f041627b17
+		summarizeBy: none
+		sourceColumn: ClientKey
+
+		annotation SummarizationSetBy = User
+
+	column SalesRepKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 33d0e7eb-99ac-5c97-82f8-3536a75fc263
+		summarizeBy: none
+		sourceColumn: SalesRepKey
+
+		annotation SummarizationSetBy = User
+
+	column 'Activity Type'
+		dataType: string
+		lineageTag: c1ac1b49-c6c5-54e9-ace5-bf4e50c2a28b
+		summarizeBy: none
+		sourceColumn: Activity Type
+
+		annotation SummarizationSetBy = User
+
+	partition Activity = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\activity.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    // "en-US" keeps decimals and dates right on computers with Spanish regional settings
+				    Typed = Table.TransformColumnTypes(Headers, {
+				        {"Date", type date},
+				        {"ClientKey", Int64.Type},
+				        {"SalesRepKey", Int64.Type},
+				        {"Activity Type", type text}
+				    }, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

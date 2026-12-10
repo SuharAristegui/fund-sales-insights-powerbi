@@ -1,0 +1,313 @@
+/// All measures, grouped in folders.
+table _Measures
+	lineageTag: 39b18f38-1aa3-5308-9a34-1c0cdd3e6a86
+
+	/// Last month end with data in the selected period, the same for every client, fund and rep.
+	measure 'As Of Date' = CALCULATE(MAX('AUM'[Month End]), REMOVEFILTERS('Fund'), REMOVEFILTERS('Client'), REMOVEFILTERS('Sales Rep'))
+		formatString: dd mmm yyyy
+		displayFolder: 1 AUM
+		lineageTag: a1c34503-4b4f-5265-9001-97548a11d320
+
+	/// Assets under management in EUR m at the last month end of the period (semi-additive).
+	measure AUM =
+			VAR AsOf = [As Of Date]
+			RETURN
+			    CALCULATE(DIVIDE(SUM('AUM'[AUM EUR]), 1000000), 'Date'[Date] = AsOf)
+		formatString: #,0.0;-#,0.0;0.0
+		displayFolder: 1 AUM
+		lineageTag: 6d98d6b1-116d-560a-a914-46b3b09ab8be
+
+	/// AUM in EUR m at the previous 31 December.
+	measure 'AUM Start of Year' =
+			VAR AsOf = [As Of Date]
+			VAR PriorYearEnd = DATE(YEAR(AsOf) - 1, 12, 31)
+			RETURN
+			    IF(
+			        NOT ISBLANK(AsOf),
+			        CALCULATE(DIVIDE(SUM('AUM'[AUM EUR]), 1000000), 'Date'[Date] = PriorYearEnd)
+			    )
+		formatString: #,0.0;-#,0.0;0.0
+		displayFolder: 1 AUM
+		lineageTag: 1da08afc-dff3-5976-b1b4-44731d9ca12d
+
+	/// Change in AUM not explained by client flows, in EUR m.
+	measure 'Market Effect YTD' = [AUM] - [AUM Start of Year] - [Net New Money YTD]
+		formatString: +#,0.0;-#,0.0;0.0
+		displayFolder: 1 AUM
+		lineageTag: d8fc56ef-5f75-5e09-9f45-24f8aae31952
+
+	/// Change in AUM since 31 December, in EUR m.
+	measure 'AUM Change YTD' = [AUM] - [AUM Start of Year]
+		formatString: +#,0.0;-#,0.0;0.0
+		displayFolder: 1 AUM
+		lineageTag: 8f4ed1ca-cda1-551e-9eda-6d218aad1ea6
+
+	/// Value of each step in the AUM bridge. The chart total equals [AUM Change YTD].
+	measure 'AUM Bridge Value' =
+			VAR AsOf = [As Of Date]
+			VAR YearToDate = DATESBETWEEN('Date'[Date], DATE(YEAR(AsOf), 1, 1), AsOf)
+			RETURN
+			    IF(
+			        NOT ISBLANK(AsOf),
+			        SWITCH(
+			            SELECTEDVALUE('AUM Bridge'[Step]),
+			            "Subscriptions", CALCULATE([Subscriptions], YearToDate),
+			            "Redemptions", CALCULATE([Redemptions], YearToDate),
+			            "Market effect", [Market Effect YTD]
+			        )
+			    )
+		formatString: +#,0.0;-#,0.0;0.0
+		displayFolder: 1 AUM
+		lineageTag: e7497aaa-8c28-5fad-827a-33fc94380261
+
+	/// Clients with a position at the last month end.
+	measure 'Active Clients' =
+			VAR AsOf = [As Of Date]
+			RETURN
+			    CALCULATE(DISTINCTCOUNT('AUM'[ClientKey]), 'Date'[Date] = AsOf)
+		formatString: #,0
+		displayFolder: 1 AUM
+		lineageTag: e368a3d0-d4f7-56da-8882-45e5daafa624
+
+	/// Yearly management fees at today's AUM, in EUR m, before rebates.
+	measure 'Fee Revenue Run-Rate' = SUMX('Fund', [AUM] * 'Fund'[Management Fee])
+		formatString: #,0.0;-#,0.0;0.0
+		displayFolder: 1 AUM
+		lineageTag: 12baef50-dde9-560f-8819-89e5dc2ec61f
+
+	/// Subscriptions minus redemptions, in EUR m.
+	measure 'Net New Money' = DIVIDE(SUM('Flows'[Amount EUR]), 1000000)
+		formatString: +#,0.0;-#,0.0;0.0
+		displayFolder: 2 Flows
+		lineageTag: 8512f3c9-17bb-596f-84f9-82c08c56f5bc
+
+	/// Money coming in, in EUR m.
+	measure Subscriptions = CALCULATE([Net New Money], 'Flows'[Flow Type] = "Subscription")
+		formatString: #,0.0;-#,0.0;0.0
+		displayFolder: 2 Flows
+		lineageTag: 5066e45c-2bb6-5598-9a95-bc874c1dd7b7
+
+	/// Money going out, in EUR m (negative).
+	measure Redemptions = CALCULATE([Net New Money], 'Flows'[Flow Type] = "Redemption")
+		formatString: #,0.0;-#,0.0;0.0
+		displayFolder: 2 Flows
+		lineageTag: cfdd09e4-de5a-5641-86c4-4832717b8433
+
+	/// Net new money from 1 January to the last month end, in EUR m.
+	measure 'Net New Money YTD' =
+			VAR AsOf = [As Of Date]
+			RETURN
+			    IF(
+			        NOT ISBLANK(AsOf),
+			        CALCULATE([Net New Money], DATESBETWEEN('Date'[Date], DATE(YEAR(AsOf), 1, 1), AsOf))
+			    )
+		formatString: +#,0.0;-#,0.0;0.0
+		displayFolder: 2 Flows
+		lineageTag: d9490756-4eb6-5951-8de4-adce6f19c917
+
+	/// Same months of the previous year, so an unfinished year is compared like for like.
+	measure 'Net New Money YTD LY' =
+			VAR AsOf = [As Of Date]
+			RETURN
+			    IF(
+			        NOT ISBLANK(AsOf),
+			        CALCULATE(
+			            [Net New Money],
+			            DATESBETWEEN('Date'[Date], DATE(YEAR(AsOf) - 1, 1, 1), EOMONTH(AsOf, -12))
+			        )
+			    )
+		formatString: +#,0.0;-#,0.0;0.0
+		displayFolder: 2 Flows
+		lineageTag: c9cc9dc5-a11a-5554-b966-5d3562b9e8af
+
+	/// Annualised net new money as % of opening AUM.
+	measure 'NNM Growth Rate' =
+			VAR Months = MONTH([As Of Date])
+			RETURN
+			    DIVIDE([Net New Money YTD], [AUM Start of Year]) * DIVIDE(12, Months)
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 2 Flows
+		lineageTag: b56dd121-d59b-5e98-b806-46fea09f5e18
+
+	/// Net new money target, in EUR m. Set per rep, so it cannot be split by fund or client.
+	measure Target = DIVIDE(SUM('Targets'[Target EUR]), 1000000)
+		formatString: #,0.0;-#,0.0;0.0
+		displayFolder: 3 Targets
+		lineageTag: 2bf8af5c-389b-5803-949f-bdbdfecde31d
+
+	/// Target from 1 January to the last month end, in EUR m.
+	measure 'Target YTD' =
+			VAR AsOf = [As Of Date]
+			RETURN
+			    IF(
+			        NOT ISBLANK(AsOf),
+			        CALCULATE([Target], DATESBETWEEN('Date'[Date], DATE(YEAR(AsOf), 1, 1), AsOf))
+			    )
+		formatString: #,0.0;-#,0.0;0.0
+		displayFolder: 3 Targets
+		lineageTag: 79d21290-fb90-5197-a1cf-a08e8e4e509d
+
+	/// Net new money above (+) or below (-) target, in EUR m.
+	measure 'Gap to Target YTD' = [Net New Money YTD] - [Target YTD]
+		formatString: +#,0.0;-#,0.0;0.0
+		displayFolder: 3 Targets
+		lineageTag: 3c9bcd06-4c0e-5d16-8483-b36cc66134a1
+
+	/// Calls, meetings and webinars since 1 January.
+	measure 'Client Contacts YTD' =
+			VAR AsOf = [As Of Date]
+			RETURN
+			    IF(
+			        NOT ISBLANK(AsOf),
+			        CALCULATE(COUNTROWS('Activity'), DATESBETWEEN('Date'[Date], DATE(YEAR(AsOf), 1, 1), AsOf))
+			    )
+		formatString: #,0
+		displayFolder: 4 Activity
+		lineageTag: 0dfaf4b5-8224-5e64-9107-fd39a4cd5547
+
+	/// Clients in the top 10% of redemption risk.
+	measure 'High-Risk Clients' = CALCULATE([Active Clients], KEEPFILTERS('Client'[Risk Band] = "High"))
+		formatString: #,0
+		displayFolder: 5 Retention
+		lineageTag: b44a6c6d-c7cc-5fab-a05e-dcfb19cb7142
+
+	/// AUM held by high-risk clients, in EUR m.
+	measure 'AUM at High Risk' = CALCULATE([AUM], KEEPFILTERS('Client'[Risk Band] = "High"))
+		formatString: #,0.0;-#,0.0;0.0
+		displayFolder: 5 Retention
+		lineageTag: 83b346dc-4cd6-5529-9691-ebe4cb1c1f8c
+
+	/// Share of AUM held by high-risk clients.
+	measure 'AUM at High Risk %' = DIVIDE([AUM at High Risk], [AUM])
+		formatString: 0.0%
+		displayFolder: 5 Retention
+		lineageTag: a250ed15-6a30-589a-a959-6656a6e6ea5d
+
+	/// High-risk clients with no contact for two months or more: call these first.
+	measure 'High-Risk Not Contacted' =
+			COALESCE(
+			    CALCULATE([High-Risk Clients], KEEPFILTERS('Client'[Months Since Contact] >= 2)),
+			    0
+			)
+		formatString: #,0
+		displayFolder: 5 Retention
+		lineageTag: 2df3a9d4-5c58-59f4-a7f8-88d578b11c02
+
+	/// Modelled probability of losing more than 15% of AUM to redemptions in the next 3 months.
+	measure 'Redemption Risk' = IF(NOT ISBLANK([AUM]), AVERAGE('Client'[Redemption Risk]))
+		formatString: 0.0%
+		displayFolder: 5 Retention
+		lineageTag: dfd80ee5-dd8f-5cf6-9b3e-0fc5c00410ef
+
+	/// Full months since the last call, meeting or webinar.
+	measure 'Months Since Last Contact' = IF(NOT ISBLANK([AUM]), AVERAGE('Client'[Months Since Contact]))
+		formatString: 0
+		displayFolder: 5 Retention
+		lineageTag: a3eff13c-aa0a-5f19-9ad2-9f2e76d327f8
+
+	/// Net flow of the last 3 months as % of AUM before them.
+	measure 'Net Flow Last 3M %' = IF(NOT ISBLANK([AUM]), AVERAGE('Client'[Net Flow 3M Pct]))
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 5 Retention
+		lineageTag: 3f17f88d-ab22-54e3-b35c-71e87c85565c
+
+	/// Assumption used in the Sharpe ratio.
+	measure 'Risk-Free Rate' = 0.02
+		formatString: 0.0%
+		displayFolder: 6 Peer funds
+		lineageTag: 414968d7-0aea-5216-9103-db3bc728cb57
+
+	/// Annualised return in the selected period. Needs one fund and 12 months.
+	measure 'Peer Annual Return' =
+			VAR Months = COUNT('Peer Prices'[Monthly Return])
+			RETURN
+			    IF(
+			        HASONEVALUE('Peer Fund'[ISIN]) && Months >= 12,
+			        EXP(SUM('Peer Prices'[Log Return]) * 12 / Months) - 1
+			    )
+		formatString: 0.0%
+		displayFolder: 6 Peer funds
+		lineageTag: f971c391-b727-5e0a-a391-0f77f702d997
+
+	/// Annualised volatility of monthly returns.
+	measure 'Peer Volatility' =
+			IF(
+			    HASONEVALUE('Peer Fund'[ISIN]) && COUNT('Peer Prices'[Monthly Return]) >= 12,
+			    STDEV.S('Peer Prices'[Monthly Return]) * SQRT(12)
+			)
+		formatString: 0.0%
+		displayFolder: 6 Peer funds
+		lineageTag: d98c160b-7a2a-54ec-99c6-9ca6b43372ac
+
+	/// Return above the risk-free rate per unit of volatility.
+	measure 'Peer Sharpe' = DIVIDE([Peer Annual Return] - [Risk-Free Rate], [Peer Volatility])
+		formatString: 0.00
+		displayFolder: 6 Peer funds
+		lineageTag: 64788ecc-5517-5b5d-8a2c-2695a16e4531
+
+	/// Largest fall from a previous peak, on month-end prices.
+	measure 'Peer Max Drawdown' =
+			IF(
+			    HASONEVALUE('Peer Fund'[ISIN]),
+			    VAR Prices =
+			        SELECTCOLUMNS('Peer Prices', "@Date", 'Peer Prices'[Month End], "@NAV", 'Peer Prices'[NAV])
+			    RETURN
+			        MINX(
+			            Prices,
+			            VAR ThisDate = [@Date]
+			            VAR Peak = MAXX(FILTER(Prices, [@Date] <= ThisDate), [@NAV])
+			            RETURN
+			                DIVIDE([@NAV], Peak) - 1
+			        )
+			)
+		formatString: 0.0%
+		displayFolder: 6 Peer funds
+		lineageTag: d7a78156-6141-5d1a-a56a-cf5daf9b885f
+
+	/// Value today of 100 invested at the start of the period, average of the selected funds.
+	measure 'Peer Growth of 100' =
+			VAR LastDay = MAX('Date'[Date])
+			VAR LastPrice = CALCULATE(MAX('Peer Prices'[Month End]), ALLSELECTED('Date'))
+			RETURN
+			    IF(
+			        MIN('Date'[Date]) <= LastPrice,
+			        AVERAGEX(
+			            VALUES('Peer Fund'[ISIN]),
+			            VAR LogReturn =
+			                CALCULATE(
+			                    SUM('Peer Prices'[Log Return]),
+			                    FILTER(ALLSELECTED('Date'), 'Date'[Date] <= LastDay)
+			                )
+			            RETURN
+			                IF(NOT ISBLANK(LogReturn), 100 * EXP(LogReturn))
+			        )
+			    )
+		formatString: 0.0
+		displayFolder: 6 Peer funds
+		lineageTag: 8542937a-717a-53b9-9980-b05854c59fb9
+
+	/// Bar colour by sign of net new money.
+	measure 'Sign Colour' = IF([Net New Money YTD] < 0, "#C93A3A", "#257DE0")
+		isHidden
+		lineageTag: 550cd7d0-1536-5e76-9159-fa3c74a1b40e
+
+	/// Text colour by sign of the gap to target.
+	measure 'Gap Colour' = IF([Gap to Target YTD] < 0, "#C93A3A", "#1F7A4D")
+		isHidden
+		lineageTag: 475a895f-96c3-5e4c-a4de-d0f523eaa40c
+
+	column Placeholder
+		dataType: string
+		isHidden
+		lineageTag: 1eaeaed0-f0b0-523b-847d-bae6c8d0aaa2
+		summarizeBy: none
+		sourceColumn: Placeholder
+
+		annotation SummarizationSetBy = User
+
+	partition _Measures = m
+		mode: import
+		source = #table(type table [Placeholder = text], {})
+
+	annotation PBI_ResultType = Table
+

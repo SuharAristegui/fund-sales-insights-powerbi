@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "FundSalesInsights"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c7ac29b4-46c2-5957-9ca6-13b5f18bf7d6"
+  }
+}

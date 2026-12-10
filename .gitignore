@@ -1,0 +1,7 @@
+# Power BI local files
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/unappliedChanges.json
+# Real fund prices (Morningstar): not mine to redistribute
+data/peer/
+*.pbix

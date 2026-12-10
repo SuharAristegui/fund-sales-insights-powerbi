@@ -1,0 +1,83 @@
+/// Client subscriptions (positive) and redemptions (negative).
+table Flows
+	lineageTag: 35e8424f-4c97-582e-8fe3-1143d2f12c1a
+
+	column Date
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		lineageTag: 556cd373-9c64-53ac-942b-de27ad39ee09
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ClientKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 24d4ef75-2053-5cda-9368-e55cace53dfc
+		summarizeBy: none
+		sourceColumn: ClientKey
+
+		annotation SummarizationSetBy = User
+
+	column SalesRepKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8b1fbac3-4b2d-5968-baee-fae494a34bc6
+		summarizeBy: none
+		sourceColumn: SalesRepKey
+
+		annotation SummarizationSetBy = User
+
+	column FundKey
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: c57a70b0-d1e5-5045-b602-a3f511a29275
+		summarizeBy: none
+		sourceColumn: FundKey
+
+		annotation SummarizationSetBy = User
+
+	column 'Flow Type'
+		dataType: string
+		lineageTag: 9697568e-8d27-5917-9b72-a37b114648ea
+		summarizeBy: none
+		sourceColumn: Flow Type
+
+		annotation SummarizationSetBy = User
+
+	column 'Amount EUR'
+		dataType: double
+		isHidden
+		lineageTag: ea770235-7859-5b20-a999-93669d0bff70
+		summarizeBy: none
+		sourceColumn: Amount EUR
+
+		annotation SummarizationSetBy = User
+
+	partition Flows = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "\flows.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    // "en-US" keeps decimals and dates right on computers with Spanish regional settings
+				    Typed = Table.TransformColumnTypes(Headers, {
+				        {"Date", type date},
+				        {"ClientKey", Int64.Type},
+				        {"SalesRepKey", Int64.Type},
+				        {"FundKey", Int64.Type},
+				        {"Flow Type", type text},
+				        {"Amount EUR", type number}
+				    }, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

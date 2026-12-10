@@ -1,0 +1,60 @@
+relationship 036d66fd-19ca-5053-be0e-af67684aa35a
+	fromColumn: Flows.ClientKey
+	toColumn: Client.ClientKey
+
+relationship 1129353c-6d11-5b3e-87c7-451da3c4dac8
+	fromColumn: Flows.SalesRepKey
+	toColumn: 'Sales Rep'.SalesRepKey
+
+relationship f84ba7d6-9d59-5f1c-acd5-a6026ab2e76f
+	fromColumn: Flows.FundKey
+	toColumn: Fund.FundKey
+
+relationship 6d2d561a-3e97-5502-bd38-d3013a546be1
+	fromColumn: AUM.ClientKey
+	toColumn: Client.ClientKey
+
+relationship 0b387ee4-65d4-5fc1-ac19-7cf58c0234de
+	fromColumn: AUM.SalesRepKey
+	toColumn: 'Sales Rep'.SalesRepKey
+
+relationship 293a8cbc-e9d2-5018-a3be-57d60bf8750e
+	fromColumn: AUM.FundKey
+	toColumn: Fund.FundKey
+
+relationship 335d8757-590e-584f-9984-b69aad6c4a74
+	fromColumn: Flows.Date
+	toColumn: Date.Date
+
+relationship c6c6bcde-fb29-56a8-bbfd-121285fb829d
+	fromColumn: AUM.'Month End'
+	toColumn: Date.Date
+
+relationship ae676dda-9855-5907-8ced-b1a9b91486f8
+	fromColumn: Targets.'Month Start'
+	toColumn: Date.Date
+
+relationship 083bec05-e5ff-5b29-80ad-b418ec156941
+	fromColumn: Targets.SalesRepKey
+	toColumn: 'Sales Rep'.SalesRepKey
+
+relationship cd04b3d8-4ae0-5f9a-891d-33b0b90da3b7
+	fromColumn: Activity.Date
+	toColumn: Date.Date
+
+relationship 9eeaac7e-ff69-56bb-876d-da308e7417a6
+	fromColumn: Activity.ClientKey
+	toColumn: Client.ClientKey
+
+relationship 2d8e4a46-bf5d-5a56-8f98-eb090acb2a65
+	fromColumn: Activity.SalesRepKey
+	toColumn: 'Sales Rep'.SalesRepKey
+
+relationship 0bd608e5-1ad9-5b8a-8bd4-b0599ce7b5d9
+	fromColumn: 'Peer Prices'.'Month End'
+	toColumn: Date.Date
+
+relationship 0a57a0c0-626c-5f4e-8956-d0feb3e27943
+	fromColumn: 'Peer Prices'.ISIN
+	toColumn: 'Peer Fund'.ISIN
+

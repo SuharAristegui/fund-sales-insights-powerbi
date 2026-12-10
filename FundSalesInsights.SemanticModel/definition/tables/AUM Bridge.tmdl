@@ -1,0 +1,29 @@
+/// Helper table for the AUM bridge chart.
+table 'AUM Bridge'
+	lineageTag: a1f86ce6-b15b-5ddb-a156-3d078ab87135
+
+	column Step
+		dataType: string
+		lineageTag: 22b37cd5-ef97-5afd-ad77-d1b4c3b6b712
+		summarizeBy: none
+		sourceColumn: Step
+		sortByColumn: 'Step Order'
+
+		annotation SummarizationSetBy = User
+
+	column 'Step Order'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e4bbbbb4-dac7-59bc-b8d1-8f8b33800b01
+		summarizeBy: none
+		sourceColumn: Step Order
+
+		annotation SummarizationSetBy = User
+
+	partition 'AUM Bridge' = m
+		mode: import
+		source = #table(type table [Step = text, Step Order = Int64.Type], {{"Subscriptions", 1}, {"Redemptions", 2}, {"Market effect", 3}})
+
+	annotation PBI_ResultType = Table
+
